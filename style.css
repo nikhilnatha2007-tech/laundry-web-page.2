@@ -1,0 +1,293 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #170a36;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    width: 100%;
+    background-color: #f8f7f7;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex: 1;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #555555;
+    font-size: 15px;
+}
+
+.nav-links li a:hover {
+    color: #000000;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.username span {
+    display: inline-block;
+    background-color: #e8f3ff;
+    color: #3b8dfa;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 20px;
+}
+
+/* Hamburger icon: hidden by default, shown only in mobile view */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #333333;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+/* Dropdown menu: hidden by default, full-height panel sliding from the right */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 65%;
+    height: 100vh;
+    background-color: #000000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    z-index: 100;
+}
+
+.mobile-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.mobile-menu li a {
+    display: block;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.mobile-menu li a:hover {
+    color: #2f9cf5;
+}
+
+/* Show the dropdown only while the hamburger button is focused - no JS */
+.menu-toggle:focus + .mobile-menu {
+    display: flex;
+}
+
+.hero{
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 5vh 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.left{
+    width: 45%;
+}
+
+h1{
+    font-size: 4vw;
+    color:#223656 ;
+}
+h1 span {
+    color: #2f9cf5;
+}
+
+p {
+    margin-top: 2vh;
+    font-size: 1.1vw;
+    color: #8a94a6;
+    max-width: 30vw;
+}
+
+button {
+    margin-top: 3vh;
+    padding: 1.5vh 2vw;
+    font-size: 1vw;
+    background: #2f9cf5;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+.right {
+    width: 50%;
+    text-align: center;
+}
+
+.right img {
+    width: 100%;
+    max-width: 35vw;
+    border-radius: 10px;
+    animation: orbit 6s ease-in-out infinite;
+}
+
+/* Image drifts in a loose circular path and squeezes/stretches at points along the way */
+@keyframes orbit {
+    0% {
+        transform: translate(0, 0) scale(1, 1);
+    }
+    20% {
+        transform: translate(14px, -12px) scale(1.08, 0.92);
+    }
+    40% {
+        transform: translate(10px, 14px) scale(0.94, 1.06);
+    }
+    60% {
+        transform: translate(-14px, 10px) scale(1.06, 0.94);
+    }
+    80% {
+        transform: translate(-10px, -14px) scale(0.92, 1.08);
+    }
+    100% {
+        transform: translate(0, 0) scale(1, 1);
+    }
+}
+
+/* ===== Tablet view ===== */
+@media (max-width: 1024px) {
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-links li a {
+        font-size: 13px;
+    }
+
+    .username span {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+
+    h1 {
+        font-size: 3.2vw;
+    }
+
+    p {
+        font-size: 1.6vw;
+        max-width: 35vw;
+    }
+
+    button {
+        font-size: 1.6vw;
+        padding: 1.5vh 2.5vw;
+    }
+
+    .right img {
+        max-width: 28vw;
+    }
+}
+
+/* ===== Mobile view ===== */
+@media (max-width: 767px) {
+
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .username span {
+        font-size: 11px;
+        padding: 5px 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        padding: 2vh 6vw;
+        text-align: left;
+        gap: 1.5vh;
+    }
+
+    .left,
+    .right {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 6vw;
+    }
+
+    p {
+        font-size: 3vw;
+        max-width: 100%;
+        margin-top: 1vh;
+    }
+
+    button {
+        font-size: 3vw;
+        padding: 1.2vh 5vw;
+        margin-top: 1vh;
+    }
+
+    .right img {
+        width: auto;
+        max-width: 55vw;
+        max-height: 28vh;
+    }
+}
